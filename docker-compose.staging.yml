@@ -4,7 +4,7 @@ services:
     container_name: may-dev
     restart: unless-stopped
     ports:
-      - "5051:5050"
+      - "${PORT:-5335:5050}"
     volumes:
       - may_staging_data:/app/data
     environment:
