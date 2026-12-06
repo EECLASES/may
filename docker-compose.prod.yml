@@ -1,0 +1,37 @@
+services:
+  december-production:
+    image: ghcr.io/dannymcc/may:dev
+    container_name: december-production
+    restart: on-failure
+    ports:
+      - "5335:5050"
+    volumes:
+      - december_production_data:/app/data
+    environment:
+      - SECRET_KEY=${SECRET_KEY:-hi}
+      - DATABASE_URL=sqlite:////app/data/may.db
+      # - UPLOAD_FOLDER=/app/data/uploads
+      - UPLOAD_FOLDER=${UPLOAD_FOLDER:-/app/data/uploads}
+      # Optional runtime UID/GID for bind-mounted data (default 1000:1000)
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - RELEASE_CHANNEL=production
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+
+  # # Optional: Watchtower to auto-pull new dev images
+  # watchtower:
+  #   image: containrrr/watchtower
+  #   container_name: december-dev-watchtower
+  #   restart: on-failure
+  #   volumes:
+  #     - /var/run/docker.sock:/var/run/docker.sock:rw
+  #   environment:
+  #     - WATCHTOWER_CLEANUP=true
+  #     - WATCHTOWER_LABEL_ENABLE=true
+  #     - WATCHTOWER_POLL_INTERVAL=300
+  #     - DOCKER_API_VERSION=1.44
+  #   command: --interval 300
+
+volumes:
+  december_production_data:
